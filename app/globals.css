@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color palette based on design brief */
+  --background: #ffffff; /* Main background */
+  --foreground: #374151; /* Primary text color */
+  --card: #fffbeb; /* Card background */
+  --card-foreground: #4b5563; /* Card text color */
+  --popover: #ffffff; /* Popover background */
+  --popover-foreground: #374151; /* Popover text color */
+  --primary: #ea580c; /* Primary color for buttons and highlights */
+  --primary-foreground: #ffffff; /* Text color on primary buttons */
+  --secondary: #f97316; /* Accent color for highlights */
+  --secondary-foreground: #ffffff; /* Text color on secondary elements */
+  --muted: #fefce8; /* Muted color for less important text */
+  --muted-foreground: #374151; /* Text color for muted elements */
+  --accent: #f97316; /* Accent color for alerts and important actions */
+  --accent-foreground: #ffffff; /* Text color for accent elements */
+  --destructive: #be123c; /* Destructive actions color */
+  --destructive-foreground: #ffffff; /* Text color for destructive actions */
+  --border: #e5e7eb; /* Border color */
+  --input: #f3f4f6; /* Input field background */
+  --ring: #ea580c; /* Focus ring color */
+  --chart-1: #d97706; /* Chart color 1 */
+  --chart-2: #ea580c; /* Chart color 2 */
+  --chart-3: #f97316; /* Chart color 3 */
+  --chart-4: #be123c; /* Chart color 4 */
+  --chart-5: #ec4899; /* Chart color 5 */
+  --radius: 0.5rem; /* Corner rounding */
+  --sidebar: #fefce8; /* Sidebar background */
+  --sidebar-foreground: #374151; /* Sidebar text color */
+  --sidebar-primary: #ea580c; /* Primary color in sidebar */
+  --sidebar-primary-foreground: #ffffff; /* Text color for primary sidebar actions */
+  --sidebar-accent: #f97316; /* Accent color in sidebar */
+  --sidebar-accent-foreground: #ffffff; /* Text color for sidebar accent actions */
+  --sidebar-border: #e5e7eb; /* Sidebar border color */
+  --sidebar-ring: #ea580c; /* Sidebar focus ring color */
+}
+
+.dark {
+  /* Dark mode with agricultural theme */
+  --background: #0f172a; /* Deep dark background */
+  --foreground: #f1f5f9; /* Light text */
+  --card: #1e293b; /* Dark card background */
+  --card-foreground: #f1f5f9; /* Light card text */
+  --popover: #1e293b; /* Dark popover */
+  --popover-foreground: #f1f5f9; /* Light popover text */
+  --primary: #f97316; /* Brighter orange for dark mode */
+  --primary-foreground: #0f172a; /* Dark text on primary */
+  --secondary: #334155; /* Muted dark secondary */
+  --secondary-foreground: #f1f5f9; /* Light text on secondary */
+  --muted: #334155; /* Dark muted areas */
+  --muted-foreground: #94a3b8; /* Muted text */
+  --accent: #fb923c; /* Bright accent for dark mode */
+  --accent-foreground: #0f172a; /* Dark text on accent */
+  --destructive: #ef4444; /* Red for destructive actions */
+  --destructive-foreground: #f1f5f9; /* Light text on destructive */
+  --border: #334155; /* Dark borders */
+  --input: #334155; /* Dark input background */
+  --ring: #f97316; /* Orange focus ring */
+  --chart-1: #fb923c;
+  --chart-2: #f97316;
+  --chart-3: #fdba74;
+  --chart-4: #ef4444;
+  --chart-5: #ec4899;
+  --sidebar: #1e293b; /* Dark sidebar */
+  --sidebar-foreground: #f1f5f9; /* Light sidebar text */
+  --sidebar-primary: #f97316; /* Orange primary in sidebar */
+  --sidebar-primary-foreground: #0f172a; /* Dark text on sidebar primary */
+  --sidebar-accent: #334155; /* Muted sidebar accent */
+  --sidebar-accent-foreground: #f1f5f9; /* Light text on sidebar accent */
+  --sidebar-border: #334155; /* Dark sidebar border */
+  --sidebar-ring: #f97316; /* Orange sidebar focus ring */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography from design brief */
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* Subtle gradient overlay for modern feel */
+    background-image: radial-gradient(circle at 20% 80%, oklch(0.95 0.02 40 / 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, oklch(0.97 0.03 30 / 0.2) 0%, transparent 50%);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Montserrat", var(--font-sans);
+    font-weight: 900; /* Black weight as specified */
+  }
+}
